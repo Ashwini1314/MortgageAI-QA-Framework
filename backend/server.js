@@ -4,6 +4,13 @@ const app = express();
 const PORT = 3000;
 
 app.use(express.json());
+// API health check
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        status: 'UP',
+        service: 'Mortgage API'
+    });
+});
 
 // Mortgage LTV API
 app.post('/api/mortgage/ltv', (req, res) => {
