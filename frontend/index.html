@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mortgage Loan Application</title>
+</head>
+
+<body>
+
+    <h1>Mortgage Loan Application</h1>
+
+    <!-- Borrower Name -->
+    <label for="borrower">Borrower Name:</label>
+    <input type="text" id="borrower">
+
+    <br><br>
+
+    <!-- Loan Purpose -->
+    <label for="purpose">Loan Purpose:</label>
+    <select id="purpose">
+        <option value="purchase">Purchase</option>
+        <option value="refinance">Refinance</option>
+    </select>
+
+    <br><br>
+
+    <!-- Loan Amount -->
+    <label for="loanAmount">Loan Amount:</label>
+    <input type="number" id="loanAmount">
+
+    <br><br>
+
+    <!-- Property Value -->
+    <label for="propertyValue">Property Value:</label>
+    <input type="number" id="propertyValue">
+
+    <br><br>
+
+    <!-- Calculate Button -->
+    <button onclick="calculateLTV()">
+        Calculate LTV
+    </button>
+
+    <!-- Display Result -->
+    <h2 id="result"></h2>
+
+    <script>
+
+        function calculateLTV() {
+
+            // Get Loan Amount
+            const loanAmount =
+                Number(document.getElementById("loanAmount").value);
+
+            // Get Property Value
+            const propertyValue =
+                Number(document.getElementById("propertyValue").value);
+
+            // Validate Inputs
+            if (loanAmount <= 0 || propertyValue <= 0) {
+
+                document.getElementById("result").innerText =
+                    "Please enter valid loan and property values.";
+
+                return;
+            }
+            // Calculate LTV
+            const ltv = (loanAmount / propertyValue) * 100;
+
+            // Display Result
+            document.getElementById("result").innerText =
+                "Calculated LTV: " + ltv.toFixed(2) + "%";
+        }
+
+    </script>
+
+</body>
+</html>
